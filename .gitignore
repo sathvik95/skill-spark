@@ -1,0 +1,7 @@
+# Exclude all legacy third-party assets & Gumroad packaging files
+images/*
+!images/heroback.webp
+*.zip
+*.code-workspace
+gumroad-cover.jpg
+gumroad-thumbnail.jpg

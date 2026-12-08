@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CUSTOMIZE: Page Title & SEO Meta Tags -->
+    <title>For Teens | SkillSpark – Earn &amp; Learn on Real Projects</title>
+    <meta name="description" content="SkillSpark empowers teenagers to work with real businesses, build verified portfolios, and earn real income.">
+    <meta name="keywords" content="SkillSpark, teenlancers, teen freelancing, student earning, real projects for teens">
+
+    <!-- CUSTOMIZE: Open Graph / Social Sharing Preview -->
+    <meta property="og:title" content="For Teens | SkillSpark – Earn &amp; Learn">
+    <meta property="og:description" content="Work with real businesses, build real projects, and earn real income with SkillSpark.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://example.com/teen.html">
+    <meta property="og:image" content="images/heroback.webp">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Tailwind CSS CDN (for navbar & utility grid helpers) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    boxShadow: {
+                        liquid: '0 20px 50px rgba(0,0,0,0.5), inset 0 4px 6px rgba(255, 255, 255, 0.7), inset 0 -4px 6px rgba(0, 0, 0, 0.2)',
+                    },
+                    colors: {
+                        'glass-green': 'rgba(20, 90, 40, 0.10)',
+                        'glass-green-dark': 'rgba(10, 50, 20, 0.50)',
+                    },
+                },
+            },
+        };
+    </script>
+
+    <!-- CUSTOMIZE: Structured Data (Replace example.com with your domain) -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "SkillSpark",
+            "url": "https://example.com",
+            "description": "SkillSpark is a teen freelancing platform helping teenagers earn and learn through real-world projects."
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        .nav-link {
+            @apply text-white font-bold uppercase tracking-widest text-sm transition-all duration-300;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        .nav-link:hover {
+            @apply text-green-200;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.9);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen text-white bg-slate-900">
+
+    <!-- CUSTOMIZE: Navigation Bar & Brand Logo -->
+    <nav id="navbar"
+         class="fixed top-8 left-1/2 -translate-x-1/2 transform-gpu flex items-center justify-between px-8 md:px-16 py-3 rounded-full border border-green-200/30 backdrop-blur-md bg-glass-green shadow-liquid transition-all duration-500 ease-in-out z-50"
+         style="width: 95%; max-width: 1450px;">
+
+        <a href="./index.html" class="brand-logo flex-shrink-0" aria-label="SkillSpark Home">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="36" height="36" rx="10" fill="url(#brandGradTeen)" />
+                <path d="M20.5 7L11 20H18L15.5 29L25 16H18L20.5 7Z" fill="#020c23" />
+                <defs>
+                    <linearGradient id="brandGradTeen" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#4ade80" />
+                        <stop offset="1" stop-color="#1fa2ff" />
+                    </linearGradient>
+                </defs>
+            </svg>
+            Skill<span>Spark</span>
+        </a>
+
+        <div class="items-center gap-8 hidden md:flex">
+            <a href="#hero" class="nav-link">Home</a>
+            <a href="./index.html" class="nav-link">Company</a>
+            <a href="./teen.html" class="nav-link">Teen</a>
+            <a href="#get-started" class="nav-link bg-green-500 text-white px-5 py-2 rounded-full hover:bg-green-400 border-none shadow-lg" style="text-shadow: none;">Get App</a>
+        </div>
+
+        <button id="mobile-menu-btn" class="md:hidden text-white text-2xl focus:outline-none" aria-label="Open menu">
+            &#9776;
+        </button>
+    </nav>
+
+    <!-- Mobile Navigation Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-slate-900/95 backdrop-blur-xl z-[60] hidden flex flex-col items-center justify-center gap-8 opacity-0 transition-opacity duration-300">
+        <button id="close-menu-btn" class="absolute top-8 right-8 text-white text-4xl" aria-label="Close menu">&times;</button>
+        <a href="#hero" class="text-2xl font-bold text-white hover:text-green-400">Home</a>
+        <a href="./index.html" class="text-2xl font-bold text-white hover:text-green-400">Company</a>
+        <a href="./teen.html" class="text-2xl font-bold text-white hover:text-green-400">Teen</a>
+        <a href="#get-started" class="bg-green-500 text-white px-8 py-3 rounded-full text-xl font-bold shadow-lg">Get App</a>
+    </div>
+
+    <!-- CUSTOMIZE: Hero Section -->
+    <header id="hero" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="text-shimmer">Teenlancers</h1>
+            <p>Work with real businesses, build real projects, and earn real income. Opportunities designed for next-gen achievers.</p>
+            <div class="cta-group" id="get-started">
+                <a href="#categories" class="cta-btn primary">Get Started</a>
+                <a href="#showcase" class="cta-btn secondary">Watch Demo</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- CUSTOMIZE: Key Metrics & Animated Counters (Edit data-target values) -->
+    <section class="section stats-section">
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon">🏢</div>
+                <h3 class="counter" data-target="4000">0</h3>
+                <p>Companies</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📂</div>
+                <h3 class="counter" data-target="12">0</h3>
+                <p>Categories</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">👨‍🎓</div>
+                <h3 class="counter" data-target="500000">0</h3>
+                <p>Teenlancers</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🚀</div>
+                <h3 class="counter" data-target="1000">0</h3>
+                <p>Live Projects</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CUSTOMIZE: Project Categories Grid -->
+    <section id="categories" class="section" style="display:flex; justify-content:center;">
+        <div class="talent-grid">
+            <div class="glass-card">
+                <div class="card-front"><i class="fa-solid fa-bullhorn"></i><h3>Social Media<br>Marketing</h3></div>
+                <div class="card-slide-up"><p>Viral campaigns &amp; strategy.</p></div>
+            </div>
+            <div class="glass-card">
+                <div class="card-front"><i class="fa-solid fa-film"></i><h3>Video<br>Creation</h3></div>
+                <div class="card-slide-up"><p>Reels, edits &amp; production.</p></div>
+            </div>
+            <div class="glass-card">
+                <div class="card-front"><i class="fa-solid fa-laptop-code"></i><h3>Website<br>Design</h3></div>
+                <div class="card-slide-up"><p>UI/UX &amp; Responsive Web.</p></div>
+            </div>
+            <div class="glass-card">
+                <div class="card-front"><i class="fa-solid fa-mobile-screen"></i><h3>Influencer<br>Marketing</h3></div>
+                <div class="card-slide-up"><p>Micro-influencer reach.</p></div>
+            </div>
+            <div class="glass-card">
+                <div class="card-front"><i class="fa-solid fa-code"></i><h3>Mobile App<br>Development</h3></div>
+                <div class="card-slide-up"><p>iOS &amp; Android Apps.</p></div>
+            </div>
+            <div class="glass-card">
+                <div class="card-front"><i class="fa-solid fa-chalkboard-user"></i><h3>Campus<br>Ambassador</h3></div>
+                <div class="card-slide-up"><p>Student brand leaders.</p></div>
+            </div>
+
+            <div class="big-box">
+                <h2>PROJECT CATEGORIES</h2>
+                <p>Explore hundreds of active projects across multiple categories. Choose your preferred categories in the SkillSpark app, register, and start collaborating with real companies right away.</p>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-front"><i class="fa-solid fa-magnifying-glass-chart"></i><h3>Research &amp;<br>Survey</h3></div>
+                <div class="card-slide-up"><p>Data &amp; Market Analysis.</p></div>
+            </div>
+            <div class="glass-card">
+                <div class="card-front"><i class="fa-solid fa-table-list"></i><h3>Data<br>Entry</h3></div>
+                <div class="card-slide-up"><p>Fast, accurate typing.</p></div>
+            </div>
+            <div class="glass-card">
+                <div class="card-front"><i class="fa-solid fa-microphone"></i><h3>Voice<br>Over</h3></div>
+                <div class="card-slide-up"><p>Professional audio.</p></div>
+            </div>
+            <div class="glass-card">
+                <div class="card-front"><i class="fa-solid fa-pen-to-square"></i><h3>Content<br>Writing</h3></div>
+                <div class="card-slide-up"><p>SEO Blogs &amp; Copy.</p></div>
+            </div>
+            <div class="glass-card">
+                <div class="card-front"><i class="fa-solid fa-bezier-curve"></i><h3>Graphics<br>Design</h3></div>
+                <div class="card-slide-up"><p>Logos &amp; Branding.</p></div>
+            </div>
+            <div class="glass-card">
+                <div class="card-front"><i class="fa-solid fa-bug"></i><h3>Testing</h3></div>
+                <div class="card-slide-up"><p>Quality Assurance.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CUSTOMIZE: Trusted Partner Logos Marquee -->
+    <section class="trust-section">
+        <p class="trust-label">Trusted by top companies and partners</p>
+
+        <div class="marquee-container">
+            <div class="marquee-track">
+                <!-- Set 1 -->
+                <div class="logo-wrapper">
+                    <svg class="partner-logo-svg" viewBox="0 0 155 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Company 01">
+                        <rect x="2" y="6" width="24" height="24" rx="6" stroke="#4ade80" stroke-width="2.5"/>
+                        <circle cx="14" cy="18" r="4" fill="#4ade80"/>
+                        <text x="36" y="24" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="16" font-weight="700">Company 01</text>
+                    </svg>
+                </div>
+                <div class="logo-wrapper">
+                    <svg class="partner-logo-svg" viewBox="0 0 150 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Partner 02">
+                        <polygon points="14,4 26,28 2,28" stroke="#60a5fa" stroke-width="2.5" fill="none"/>
+                        <text x="36" y="24" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="16" font-weight="700">Partner 02</text>
+                    </svg>
+                </div>
+                <div class="logo-wrapper">
+                    <svg class="partner-logo-svg" viewBox="0 0 140 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Studio 03">
+                        <circle cx="14" cy="18" r="11" stroke="#a78bfa" stroke-width="2.5"/>
+                        <path d="M9 18H19M14 13V23" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round"/>
+                        <text x="34" y="24" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="16" font-weight="700">Studio 03</text>
+                    </svg>
+                </div>
+                <div class="logo-wrapper">
+                    <svg class="partner-logo-svg" viewBox="0 0 150 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Venture 04">
+                        <path d="M4 26L14 8L24 26" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 20H19" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round"/>
+                        <text x="34" y="24" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="16" font-weight="700">Venture 04</text>
+                    </svg>
+                </div>
+                <div class="logo-wrapper">
+                    <svg class="partner-logo-svg" viewBox="0 0 160 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TechCorp 05">
+                        <rect x="4" y="8" width="12" height="12" rx="3" fill="#4ade80"/>
+                        <rect x="12" y="16" width="12" height="12" rx="3" stroke="#e2e8f0" stroke-width="2"/>
+                        <text x="34" y="24" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="16" font-weight="700">TechCorp 05</text>
+                    </svg>
+                </div>
+                <div class="logo-wrapper">
+                    <svg class="partner-logo-svg" viewBox="0 0 130 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Labs 06">
+                        <path d="M14 5L25 11.5V24.5L14 31L3 24.5V11.5L14 5Z" stroke="#f472b6" stroke-width="2.5"/>
+                        <text x="34" y="24" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="16" font-weight="700">Labs 06</text>
+                    </svg>
+                </div>
+                <div class="logo-wrapper">
+                    <svg class="partner-logo-svg" viewBox="0 0 145 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Digital 07">
+                        <circle cx="10" cy="18" r="7" stroke="#60a5fa" stroke-width="2.5"/>
+                        <circle cx="19" cy="18" r="7" stroke="#4ade80" stroke-width="2.5"/>
+                        <text x="35" y="24" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="16" font-weight="700">Digital 07</text>
+                    </svg>
+                </div>
+                <div class="logo-wrapper">
+                    <svg class="partner-logo-svg" viewBox="0 0 145 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Agency 08">
+                        <path d="M5 24L12 10L18 20L24 12" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <text x="34" y="24" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="16" font-weight="700">Agency 08</text>
+                    </svg>
+                </div>
+
+                <!-- Set 2 (Duplicate for seamless infinite scroll) -->
+                <div class="logo-wrapper" aria-hidden="true">
+                    <svg class="partner-logo-svg" viewBox="0 0 155 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="6" width="24" height="24" rx="6" stroke="#4ade80" stroke-width="2.5"/>
+                        <circle cx="14" cy="18" r="4" fill="#4ade80"/>
+                        <text x="36" y="24" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="16" font-weight="700">Company 01</text>
+                    </svg>
+                </div>
+                <div class="logo-wrapper" aria-hidden="true">
+                    <svg class="partner-logo-svg" viewBox="0 0 150 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="14,4 26,28 2,28" stroke="#60a5fa" stroke-width="2.5" fill="none"/>
+                        <text x="36" y="24" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="16" font-weight="700">Partner 02</text>
+                    </svg>
+                </div>
+                <div class="logo-wrapper" aria-hidden="true">
+                    <svg class="partner-logo-svg" viewBox="0 0 140 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="14" cy="18" r="11" stroke="#a78bfa" stroke-width="2.5"/>
+                        <path d="M9 18H19M14 13V23" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round"/>
+                        <text x="34" y="24" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="16" font-weight="700">Studio 03</text>
+                    </svg>
+                </div>
+                <div class="logo-wrapper" aria-hidden="true">
+                    <svg class="partner-logo-svg" viewBox="0 0 150 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 26L14 8L24 26" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 20H19" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round"/>
+                        <text x="34" y="24" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="16" font-weight="700">Venture 04</text>
+                    </svg>
+                </div>
+                <div class="logo-wrapper" aria-hidden="true">
+                    <svg class="partner-logo-svg" viewBox="0 0 160 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="4" y="8" width="12" height="12" rx="3" fill="#4ade80"/>
+                        <rect x="12" y="16" width="12" height="12" rx="3" stroke="#e2e8f0" stroke-width="2"/>
+                        <text x="34" y="24" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="16" font-weight="700">TechCorp 05</text>
+                    </svg>
+                </div>
+                <div class="logo-wrapper" aria-hidden="true">
+                    <svg class="partner-logo-svg" viewBox="0 0 130 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 5L25 11.5V24.5L14 31L3 24.5V11.5L14 5Z" stroke="#f472b6" stroke-width="2.5"/>
+                        <text x="34" y="24" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="16" font-weight="700">Labs 06</text>
+                    </svg>
+                </div>
+                <div class="logo-wrapper" aria-hidden="true">
+                    <svg class="partner-logo-svg" viewBox="0 0 145 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="10" cy="18" r="7" stroke="#60a5fa" stroke-width="2.5"/>
+                        <circle cx="19" cy="18" r="7" stroke="#4ade80" stroke-width="2.5"/>
+                        <text x="35" y="24" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="16" font-weight="700">Digital 07</text>
+                    </svg>
+                </div>
+                <div class="logo-wrapper" aria-hidden="true">
+                    <svg class="partner-logo-svg" viewBox="0 0 145 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 24L12 10L18 20L24 12" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <text x="34" y="24" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="16" font-weight="700">Agency 08</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="fade-overlay left"></div>
+            <div class="fade-overlay right"></div>
+        </div>
+    </section>
+
+    <!-- CUSTOMIZE: Featured In / Press Recognition Carousel -->
+    <section class="carousel-section">
+        <h2 class="text-center text-white mb-6 text-3xl font-bold text-shimmer">Recognized by Industry Leaders</h2>
+        <p class="text-gray-400 text-lg max-w-2xl mx-auto px-4 mb-6">We are proud to be recognized by leading industry voices and publications for our innovative approach and commitment to excellence.</p>
+
+        <div class="carousel-container">
+            <div class="carousel-item" onclick="goToSlide(0)">
+                <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TechDaily">
+                    <rect x="52" y="34" width="56" height="6" rx="3" fill="#4ade80"/>
+                    <text x="80" y="84" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="22" font-weight="800">TechDaily</text>
+                    <text x="80" y="108" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" letter-spacing="2">FEATURED IN</text>
+                </svg>
+            </div>
+            <div class="carousel-item" onclick="goToSlide(1)">
+                <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="StartupWire">
+                    <circle cx="80" cy="40" r="10" stroke="#60a5fa" stroke-width="3" fill="none"/>
+                    <text x="80" y="84" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="19" font-weight="800">StartupWire</text>
+                    <text x="80" y="108" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" letter-spacing="2">PRESS</text>
+                </svg>
+            </div>
+            <div class="carousel-item" onclick="goToSlide(2)">
+                <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FuturePress">
+                    <polygon points="80,26 92,46 68,46" fill="#a78bfa"/>
+                    <text x="80" y="84" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="19" font-weight="800">FuturePress</text>
+                    <text x="80" y="108" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" letter-spacing="2">SPOTLIGHT</text>
+                </svg>
+            </div>
+            <div class="carousel-item" onclick="goToSlide(3)">
+                <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FounderMag">
+                    <rect x="66" y="28" width="28" height="20" rx="4" stroke="#4ade80" stroke-width="3" fill="none"/>
+                    <text x="80" y="84" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="19" font-weight="800">FounderMag</text>
+                    <text x="80" y="108" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" letter-spacing="2">COVER STORY</text>
+                </svg>
+            </div>
+            <div class="carousel-item" onclick="goToSlide(4)">
+                <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="InnovateHQ">
+                    <path d="M68 44L80 28L92 44" stroke="#f472b6" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <text x="80" y="84" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="19" font-weight="800">InnovateHQ</text>
+                    <text x="80" y="108" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" letter-spacing="2">AWARD</text>
+                </svg>
+            </div>
+            <div class="carousel-item" onclick="goToSlide(5)">
+                <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DigitalTimes">
+                    <line x1="56" y1="38" x2="104" y2="38" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/>
+                    <text x="80" y="84" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="19" font-weight="800">DigitalTimes</text>
+                    <text x="80" y="108" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" letter-spacing="2">REVIEW</text>
+                </svg>
+            </div>
+            <div class="carousel-item" onclick="goToSlide(6)">
+                <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NextGenNews">
+                    <circle cx="72" cy="38" r="7" fill="#4ade80"/>
+                    <circle cx="88" cy="38" r="7" fill="#60a5fa" fill-opacity="0.8"/>
+                    <text x="80" y="84" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="17" font-weight="800">NextGenNews</text>
+                    <text x="80" y="108" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" letter-spacing="2">MEDIA</text>
+                </svg>
+            </div>
+        </div>
+
+        <div class="carousel-controls">
+            <button id="prevBtn" class="nav-arrow" aria-label="Previous slide">&#10094;</button>
+            <button id="nextBtn" class="nav-arrow" aria-label="Next slide">&#10095;</button>
+        </div>
+    </section>
+
+    <!-- CUSTOMIZE: Interactive 3D Showcase Cube (Replace each face with your own images or product demo embed) -->
+    <section id="showcase" class="cube-section">
+        <div class="scene">
+            <div class="cube" id="mediaCube">
+                <div class="cube-face front">
+                    <span class="cube-slide-badge">Highlight 01</span>
+                    <h3>Platform Walkthrough</h3>
+                    <p>Swap this face with your product screenshot or promo video embed.</p>
+                </div>
+
+                <div class="cube-face right">
+                    <span class="cube-slide-badge">Highlight 02</span>
+                    <h3>Real-World Projects</h3>
+                    <p>Showcase live client deliverables and verified teen portfolios.</p>
+                </div>
+
+                <div class="cube-face back">
+                    <span class="cube-slide-badge">Highlight 03</span>
+                    <h3>Mentor Feedback</h3>
+                    <p>Highlight industry reviews, ratings, and completion certificates.</p>
+                </div>
+
+                <div class="cube-face left">
+                    <span class="cube-slide-badge">Highlight 04</span>
+                    <h3>Fast Payouts</h3>
+                    <p>Demonstrate transparent milestone tracking and instant rewards.</p>
+                </div>
+
+                <div class="cube-face top"></div>
+                <div class="cube-face bottom"></div>
+            </div>
+        </div>
+        <h2>SkillSpark Showcase</h2>
+        <p class="instruction-text">✋ Drag to rotate</p>
+    </section>
+
+    <!-- CUSTOMIZE: Step-by-Step Onboarding Timeline -->
+    <section class="section light timeline-wrapper">
+        <h2>Working with Teenagers</h2>
+        <p>Simple steps to start working with talented young creators.</p>
+
+        <div class="timeline-section">
+            <div class="timeline-line"></div>
+            <div class="timeline-progress" id="progress-line"></div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3 class="timeline-step-1">01. Register</h3>
+                    <p>Sign up on the SkillSpark platform in just a few clicks.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3 class="timeline-step-2">02. Add Project</h3>
+                    <p>Post your project through a quick and easy process that takes less than 2 minutes.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3 class="timeline-step-3">03. Get Applications</h3>
+                    <p>Receive a curated list of interested and relevant teenagers for your project.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3 class="timeline-step-4">04. Select Teens</h3>
+                    <p>Review profiles, past work, and experience to choose the teenagers who best fit your needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CUSTOMIZE: Benefits / Reasons Grid -->
+    <section class="section reasons-section">
+        <div class="container-center">
+            <div class="section-header">
+                <h2>Why start earning in your teens?</h2>
+                <p>Great builders start early. Gain real-world skills, confidence, and financial independence before graduation.</p>
+            </div>
+
+            <div class="reasons-grid">
+                <div class="reason-card">
+                    <div class="card-icon"><i class="fa-solid fa-wallet"></i></div>
+                    <h3>First Income</h3>
+                    <p>Work with real companies and earn your own income.</p>
+                </div>
+                <div class="reason-card">
+                    <div class="card-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                    <h3>Passion</h3>
+                    <p>Turn your creative passion into practical experience.</p>
+                </div>
+                <div class="reason-card">
+                    <div class="card-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                    <h3>Learning</h3>
+                    <p>Experiential learning by delivering on real projects.</p>
+                </div>
+                <div class="reason-card">
+                    <div class="card-icon"><i class="fa-solid fa-certificate"></i></div>
+                    <h3>Certification</h3>
+                    <p>Build your resume with verified experience certificates.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CUSTOMIZE: Footer Copyright & Legal Links -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <p>&copy; <span id="site-year"></span> SkillSpark. All rights reserved.</p>
+            <nav class="footer-nav" aria-label="Footer navigation">
+                <a href="#">Privacy</a> &middot;
+                <a href="#">Terms</a> &middot;
+                <a href="#">Contact</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
